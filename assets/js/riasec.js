@@ -1,12 +1,12 @@
 // Tes minat karier model RIASEC (Holland) — versi singkat untuk bimbingan sekolah.
 // Hasil bersifat gambaran awal; diskusikan dengan guru BK.
 const TIPE = {
-  R: { nama: 'Realistik', ikon: '🔧', desc: 'Suka bekerja dengan tangan, alat, mesin, tanaman, atau hewan. Praktis dan senang hasil yang nyata.', jurusan: 'Teknik Mesin, Teknik Sipil, Pertanian, Kehutanan, Perikanan, Teknik Elektro, Sekolah Penerbangan/Pelayaran' },
-  I: { nama: 'Investigatif', ikon: '🔬', desc: 'Senang mengamati, meneliti, dan memecahkan masalah dengan logika. Rasa ingin tahunya tinggi.', jurusan: 'Kedokteran, Farmasi, Biologi, Kimia, Fisika, Matematika, Statistika, Informatika' },
-  A: { nama: 'Artistik', ikon: '🎨', desc: 'Kreatif, imajinatif, dan senang mengekspresikan diri lewat seni, tulisan, atau desain.', jurusan: 'Desain Komunikasi Visual, Arsitektur, Seni Rupa, Musik, Sastra, Ilmu Komunikasi, Film & Animasi' },
-  S: { nama: 'Sosial', ikon: '🤝', desc: 'Senang membantu, mengajar, merawat, dan bekerja sama dengan orang lain.', jurusan: 'Pendidikan/Keguruan, Bimbingan Konseling, Psikologi, Keperawatan, Kesehatan Masyarakat, Kebidanan' },
-  E: { nama: 'Enterprising', ikon: '📈', desc: 'Suka memimpin, meyakinkan orang, berwirausaha, dan mengambil keputusan.', jurusan: 'Manajemen, Kewirausahaan, Ilmu Hukum, Ilmu Politik, Hubungan Internasional, Sekolah Kedinasan (IPDN/STAN)' },
-  C: { nama: 'Konvensional', ikon: '🗂️', desc: 'Teliti, rapi, dan nyaman dengan data, angka, serta aturan yang jelas.', jurusan: 'Akuntansi, Administrasi Bisnis, Perpajakan, Perbankan, Sistem Informasi, Perpustakaan, Statistika' }
+  R: { nama: 'Realistik', ikon: 'sliders', desc: 'Suka bekerja dengan tangan, alat, mesin, tanaman, atau hewan. Praktis dan senang hasil yang nyata.', jurusan: 'Teknik Mesin, Teknik Sipil, Pertanian, Kehutanan, Perikanan, Teknik Elektro, Sekolah Penerbangan/Pelayaran' },
+  I: { nama: 'Investigatif', ikon: 'compass', desc: 'Senang mengamati, meneliti, dan memecahkan masalah dengan logika. Rasa ingin tahunya tinggi.', jurusan: 'Kedokteran, Farmasi, Biologi, Kimia, Fisika, Matematika, Statistika, Informatika' },
+  A: { nama: 'Artistik', ikon: 'star', desc: 'Kreatif, imajinatif, dan senang mengekspresikan diri lewat seni, tulisan, atau desain.', jurusan: 'Desain Komunikasi Visual, Arsitektur, Seni Rupa, Musik, Sastra, Ilmu Komunikasi, Film & Animasi' },
+  S: { nama: 'Sosial', ikon: 'users', desc: 'Senang membantu, mengajar, merawat, dan bekerja sama dengan orang lain.', jurusan: 'Pendidikan/Keguruan, Bimbingan Konseling, Psikologi, Keperawatan, Kesehatan Masyarakat, Kebidanan' },
+  E: { nama: 'Enterprising', ikon: 'chart', desc: 'Suka memimpin, meyakinkan orang, berwirausaha, dan mengambil keputusan.', jurusan: 'Manajemen, Kewirausahaan, Ilmu Hukum, Ilmu Politik, Hubungan Internasional, Sekolah Kedinasan (IPDN/STAN)' },
+  C: { nama: 'Konvensional', ikon: 'file', desc: 'Teliti, rapi, dan nyaman dengan data, angka, serta aturan yang jelas.', jurusan: 'Akuntansi, Administrasi Bisnis, Perpajakan, Perbankan, Sistem Informasi, Perpustakaan, Statistika' }
 };
 const SOAL = [
   ['R', 'Saya suka memperbaiki barang yang rusak (sepeda, kipas, HP).'],

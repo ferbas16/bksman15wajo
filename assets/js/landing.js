@@ -1,7 +1,10 @@
 // Halaman depan — memakai fungsi dari core.js (dimuat lebih dulu)
-pasangBannerPreview(IS_PREVIEW ? '<a class="btn btn-white" href="portal.html">Coba Portal →</a>' : '');
+pasangBannerPreview(IS_PREVIEW ? `<a class="btn btn-white" href="portal.html">Coba Portal ${ik('arrow')}</a>` : '');
 daftarkanPWA();
 $('#year').textContent = new Date().getFullYear();
+
+// isi ikon statis di HTML (navigasi, hero, statistik, layanan, alur, CTA, footer)
+$$('[data-ik]').forEach(el => { el.innerHTML = ik(el.dataset.ik, el.dataset.ikCls || ''); });
 
 // menu HP
 $('#navToggle').onclick = () => $('#navLinks').classList.toggle('open');
@@ -10,10 +13,10 @@ $$('#navLinks a').forEach(a => a.addEventListener('click', () => $('#navLinks').
 // ---------- bidang ----------
 $('#bidangGrid').innerHTML = Object.entries(BIDANG).map(([k, b]) => `
   <article class="bidang bg-${b.warna}">
-    <div class="ico-box">${b.ikon}</div>
+    <div class="ico-box">${ik(b.ikon)}</div>
     <h3>Bimbingan ${esc(b.label)}</h3>
     <p>${esc(b.desc)}</p>
-    <a href="#materi" class="btn btn-white" data-kat="${k}">Lihat Materi</a>
+    <a href="#materi" class="btn btn-white" data-kat="${k}">Lihat Materi ${ik('arrow')}</a>
   </article>`).join('');
 $$('#bidangGrid [data-kat]').forEach(a => a.addEventListener('click', () => setFilter(a.dataset.kat)));
 
@@ -31,8 +34,9 @@ $$('#bidangGrid [data-kat]').forEach(a => a.addEventListener('click', () => setF
 // ---------- materi ----------
 let materi = [];
 let filter = 'semua';
-$('#materiFilter').innerHTML = [['semua', 'Semua']].concat(Object.entries(BIDANG).map(([k, b]) => [k, `${b.ikon} ${b.label}`]))
-  .map(([k, l]) => `<button class="chip ${k === 'semua' ? 'active' : ''}" data-f="${k}">${esc(l)}</button>`).join('');
+$('#materiFilter').innerHTML = [['semua', 'Semua', '']]
+  .concat(Object.entries(BIDANG).map(([k, b]) => [k, b.label, b.ikon]))
+  .map(([k, l, iconName]) => `<button class="chip ${k === 'semua' ? 'active' : ''}" data-f="${k}">${iconName ? ik(iconName) : ''}${esc(l)}</button>`).join('');
 $$('#materiFilter .chip').forEach(c => c.onclick = () => setFilter(c.dataset.f));
 $('#materiSearch').addEventListener('input', renderMateri);
 function setFilter(f) {
@@ -45,13 +49,16 @@ function renderMateri() {
   const list = materi.filter(m => (filter === 'semua' || m.kategori === filter) &&
     (!kw || (m.judul + ' ' + (m.ringkasan || '')).toLowerCase().includes(kw)));
   const grid = $('#materiGrid');
-  if (!list.length) { grid.innerHTML = `<div class="empty glass" style="grid-column:1/-1"><div class="ico">📭</div>Belum ada materi${kw || filter !== 'semua' ? ' yang cocok' : ''}.</div>`; return; }
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty card-surface" style="grid-column:1/-1"><div class="tile lg t-slate" style="margin:0 auto 12px">${ik('inbox')}</div><b>Belum ada materi${kw || filter !== 'semua' ? ' yang cocok' : ''}</b></div>`;
+    return;
+  }
   grid.innerHTML = list.map(m => {
     const b = BIDANG[m.kategori] || BIDANG.pribadi;
     const img = safeUrl(m.gambar_url);
-    return `<button class="materi-card glass" data-id="${esc(m.id)}">
-      <div class="cover bg-${b.warna}" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : b.ikon}</div>
-      <div class="body">${badge([b.label, { teal: 'ok', blue: 'info', orange: 'warn', purple: 'purple' }[b.warna]])}${m.video_url ? ' <span class="badge badge-danger">▶ Video</span>' : ''}
+    return `<button class="materi-card card-surface" data-id="${esc(m.id)}">
+      <div class="cover bg-${b.warna}" ${img ? `style="background-image:url('${esc(img)}')"` : ''}>${img ? '' : `<span class="cover-ico">${ik(b.ikon)}</span>`}</div>
+      <div class="body"><div class="badges">${badge([b.label, { teal: 'ok', blue: 'info', orange: 'warn', purple: 'purple' }[b.warna]])}${m.video_url ? `<span class="badge badge-danger">${ik('play')} Video</span>` : ''}</div>
         <h4>${esc(m.judul)}</h4><p>${esc(m.ringkasan || '')}</p></div>
     </button>`;
   }).join('');
@@ -66,10 +73,10 @@ function bukaMateri(m) {
     body: `<div class="artikel">
       ${img ? `<img class="cover-img" src="${esc(img)}" alt="">` : ''}
       <p class="muted small">${esc(BIDANG[m.kategori]?.label || '')} · ${tgl(m.created_at)}</p>
-      ${yt ? `<div class="video-wrap"><iframe src="${yt}" title="Video materi" allowfullscreen loading="lazy"></iframe></div>` : (vid ? `<p><a href="${esc(vid)}" target="_blank" rel="noopener">▶ Tonton video</a></p>` : '')}
+      ${yt ? `<div class="video-wrap"><iframe src="${yt}" title="Video materi" allowfullscreen loading="lazy"></iframe></div>` : (vid ? `<p><a class="btn btn-ghost btn-sm" href="${esc(vid)}" target="_blank" rel="noopener">${ik('play')} Tonton video</a></p>` : '')}
       ${nl2p(m.isi || m.ringkasan || '')}
     </div>`,
-    footer: '<a href="portal.html" class="btn btn-cta btn-sm">💬 Diskusikan dengan Guru BK</a>'
+    footer: `<a href="portal.html" class="btn btn-cta btn-sm">${ik('chat')} Diskusikan dengan Guru BK</a>`
   });
 }
 
@@ -95,39 +102,40 @@ async function muat() {
 
 function renderKarier(list) {
   const el = $('#karierGrid');
-  if (!list.length) { el.innerHTML = '<div class="empty glass" style="grid-column:1/-1"><div class="ico">🎓</div>Belum ada info karier.</div>'; return; }
+  if (!list.length) { el.innerHTML = `<div class="empty card-surface" style="grid-column:1/-1"><div class="tile lg t-slate" style="margin:0 auto 12px">${ik('cap')}</div><b>Belum ada info karier</b></div>`; return; }
   const today = new Date().toISOString().slice(0, 10);
   el.innerHTML = list.map(k => {
     const url = safeUrl(k.tautan);
     const lewat = k.batas_waktu && k.batas_waktu < today;
-    return `<article class="karier-card glass">
+    return `<article class="karier-card card-surface">
       <div class="meta"><span class="badge badge-purple">${esc(JENIS_KARIER[k.jenis] || k.jenis)}</span>
-        ${k.batas_waktu ? `<span class="${lewat ? '' : 'badge badge-warn'}">${lewat ? 'Ditutup' : '⏰ s.d.'} ${tgl(k.batas_waktu)}</span>` : ''}</div>
+        ${k.batas_waktu ? `<span class="${lewat ? '' : 'badge badge-warn'}">${lewat ? 'Ditutup' : `${ik('clock')} s.d.`} ${tgl(k.batas_waktu)}</span>` : ''}</div>
       <h4>${esc(k.judul)}</h4><p>${esc(k.ringkasan || '')}</p>
-      ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="align-self:flex-start">Kunjungi Situs ↗</a>` : ''}
+      ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="align-self:flex-start">Kunjungi Situs ${ik('external')}</a>` : ''}
     </article>`;
   }).join('');
 }
 function renderAgenda(list) {
   const el = $('#agendaList');
-  if (!list.length) { el.innerHTML = '<div class="empty glass"><div class="ico">📅</div>Belum ada pengumuman.</div>'; return; }
+  if (!list.length) { el.innerHTML = `<div class="empty card-surface"><div class="tile lg t-slate" style="margin:0 auto 12px">${ik('calendar')}</div><b>Belum ada pengumuman</b></div>`; return; }
   const BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
   el.innerHTML = list.map(a => {
     const d = a.tanggal ? new Date(a.tanggal + 'T00:00:00') : new Date(a.created_at);
-    return `<article class="agenda-item glass">
+    return `<article class="agenda-item card-surface">
       <div class="agenda-date"><b>${d.getDate()}</b><span>${BLN[d.getMonth()]}</span></div>
       <div><span class="badge ${a.jenis === 'agenda' ? 'badge-info' : 'badge-warn'}">${a.jenis === 'agenda' ? 'Agenda' : 'Pengumuman'}</span>
-        <h4 style="margin-top:4px">${esc(a.judul)}</h4><p>${esc(a.isi || '')}</p></div>
+        <h4 style="margin-top:6px">${esc(a.judul)}</h4><p>${esc(a.isi || '')}</p></div>
     </article>`;
   }).join('');
 }
 function renderTesti(list) {
   if (!list.length) return;
   $('#testimoni').classList.remove('hidden');
-  $('#testiGrid').innerHTML = list.map(t => `<article class="testi glass">
-    <div class="stars">★★★★★</div><p>"${esc(t.isi)}"</p>
+  const limaBintang = Array(5).fill(ik('star')).join('');
+  $('#testiGrid').innerHTML = list.map(t => `<article class="testi card-surface">
+    <div class="stars" aria-label="5 dari 5 bintang">${limaBintang}</div><p>"${esc(t.isi)}"</p>
     <div class="who"><span class="av">${esc((t.nama || '?')[0].toUpperCase())}</span><div><b>${esc(t.nama)}</b><br><span class="small muted">${esc(t.peran || '')}</span></div></div>
-    <span class="quote">”</span></article>`).join('');
+    <span class="quote" aria-hidden="true">”</span></article>`).join('');
 }
 function renderGaleri(list) {
   list = list.filter(g => safeUrl(g.gambar_url));
@@ -153,14 +161,19 @@ function renderProfil(p) {
         <div><b>Jam Layanan</b>${esc(p.jam_layanan || '-')}</div>
         <div><b>Tempat</b>Ruang BK ${esc(p.nama_sekolah || 'SMAN 15 Wajo')}</div>
       </div>
-      <div class="hero-actions" style="margin-top:18px"><a href="portal.html" class="btn btn-primary btn-sm">💬 Ajukan Konseling</a>
-        ${p.whatsapp ? `<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://wa.me/${esc(String(p.whatsapp).replace(/\D/g, '').replace(/^0/, '62'))}">WhatsApp</a>` : ''}</div>
+      <div class="hero-actions" style="margin-top:20px"><a href="portal.html" class="btn btn-primary btn-sm">${ik('chat')} Ajukan Konseling</a>
+        ${p.whatsapp ? `<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="https://wa.me/${esc(String(p.whatsapp).replace(/\D/g, '').replace(/^0/, '62'))}">${ik('phone')} WhatsApp</a>` : ''}</div>
     </div>`;
   $('#ftAlamat').textContent = p.alamat || '';
-  $('#ftJam').textContent = p.jam_layanan ? '🕒 ' + p.jam_layanan : '';
+  $('#ftJam').innerHTML = p.jam_layanan ? `${ik('clock')} <span>${esc(p.jam_layanan)}</span>` : '';
   $('#ftDarurat').textContent = p.nomor_darurat || '112';
   $('#ftGuru').textContent = 'Guru BK: ' + nama;
-  $('#ftKontak').innerHTML = [p.telepon && `📞 ${esc(p.telepon)}`, p.whatsapp && `💬 ${esc(p.whatsapp)}`, p.email && `✉️ ${esc(p.email)}`].filter(Boolean).join('<br>') || '<span>Kontak melalui ruang BK sekolah.</span>';
+  const kontak = [
+    p.telepon && `<span class="ft-item">${ik('phone')}<span>${esc(p.telepon)}</span></span>`,
+    p.whatsapp && `<span class="ft-item">${ik('chat')}<span>${esc(p.whatsapp)}</span></span>`,
+    p.email && `<span class="ft-item">${ik('mail')}<span>${esc(p.email)}</span></span>`
+  ].filter(Boolean).join('');
+  $('#ftKontak').innerHTML = kontak || '<span>Kontak melalui ruang BK sekolah.</span>';
 }
 
 // ---------- lapor anonim ----------
@@ -168,7 +181,7 @@ $$('[data-lapor]').forEach(b => b.addEventListener('click', (e) => { e.preventDe
 $$('[data-cek]').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); bukaCek(); }));
 function bukaLapor() {
   modal({
-    title: '🛡️ Lapor Anonim / Kotak Saran',
+    title: 'Lapor Anonim & Kotak Saran',
     body: `<p class="small muted">Laporanmu langsung diterima guru BK. Identitas tidak dicatat kecuali kamu menuliskan kontak. Jika dalam bahaya, hubungi 112.</p>
     <form id="fLapor">
       <div class="field"><label>Jenis laporan</label><select name="jenis">${Object.entries(JENIS_LAPORAN).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
@@ -189,7 +202,7 @@ function bukaLapor() {
         try {
           const r = await rpc('kirim_laporan', { p_token: null, p_jenis: d.jenis, p_isi: d.isi, p_lokasi: d.lokasi, p_waktu: d.waktu, p_kontak: d.kontak, p_anonim: true });
           close();
-          modal({ title: 'Laporan terkirim ✅', body: `<p>Terima kasih atas keberanianmu. Simpan kode berikut untuk mengecek status laporan:</p><p style="font:800 28px var(--font-h);letter-spacing:3px;text-align:center;color:var(--blue)">${esc(r.kode)}</p>`, footer: '<button class="btn btn-primary" data-close>Tutup</button>' });
+          modal({ title: 'Laporan terkirim', body: `<p>Terima kasih atas keberanianmu. Simpan kode berikut untuk mengecek status laporan:</p><p style="font:800 28px var(--font-h);letter-spacing:3px;text-align:center;color:var(--blue)">${esc(r.kode)}</p>`, footer: '<button class="btn btn-primary" data-close>Tutup</button>' });
         } catch (err) { toast(err.message, 'err'); setLoading(e.currentTarget, false); }
       };
     }

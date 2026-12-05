@@ -7,7 +7,7 @@ let sb;
 const siapSB = new Promise((resolve, reject) => {
   if (IS_PREVIEW) { sb = createMockClient(); resolve(sb); return; }
   if (!/^https:\/\/.+\.supabase\.co/.test(SUPABASE_URL) || SUPABASE_ANON_KEY.length < 30) {
-    document.body.insertAdjacentHTML('afterbegin', '<div class="preview-banner" style="background:#FEE2E2;color:#991B1B">⚠️ SUPABASE_URL / SUPABASE_ANON_KEY belum diisi dengan benar di assets/js/config.js</div>');
+    document.body.insertAdjacentHTML('afterbegin', '<div class="preview-banner" style="background:#FEE2E2;color:#991B1B">SUPABASE_URL / SUPABASE_ANON_KEY belum diisi dengan benar di assets/js/config.js</div>');
   }
   const s = document.createElement('script');
   s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
@@ -56,10 +56,10 @@ const sesiSiswa = {
 
 // ---------- label ----------
 const BIDANG = {
-  pribadi: { label: 'Pribadi', ikon: '🌱', warna: 'teal', desc: 'Mengenal diri, mengelola emosi, dan kesehatan mental.' },
-  sosial: { label: 'Sosial', ikon: '🤝', warna: 'blue', desc: 'Pertemanan sehat, komunikasi, dan anti-perundungan.' },
-  belajar: { label: 'Belajar', ikon: '📚', warna: 'orange', desc: 'Cara belajar efektif, motivasi, dan manajemen waktu.' },
-  karier: { label: 'Karier', ikon: '🎯', warna: 'purple', desc: 'Minat bakat, studi lanjut, dan perencanaan karier.' }
+  pribadi: { label: 'Pribadi', ikon: 'leaf', warna: 'teal', desc: 'Mengenal diri, mengelola emosi, dan kesehatan mental.' },
+  sosial: { label: 'Sosial', ikon: 'users', warna: 'blue', desc: 'Pertemanan sehat, komunikasi, dan anti-perundungan.' },
+  belajar: { label: 'Belajar', ikon: 'book', warna: 'orange', desc: 'Cara belajar efektif, motivasi, dan manajemen waktu.' },
+  karier: { label: 'Karier', ikon: 'target', warna: 'purple', desc: 'Minat bakat, studi lanjut, dan perencanaan karier.' }
 };
 const STATUS_KONSELING = {
   baru: ['Baru', 'info'], dijadwalkan: ['Dijadwalkan', 'warn'], berlangsung: ['Berlangsung', 'primary'],
@@ -108,7 +108,14 @@ const IKON = {
   file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
   pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
   heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>',
-  refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>'
+  refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+  award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+  play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+  external: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  handshake: '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>'
 };
 const ik = (n, cls = '') => `<svg class="ik ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[n] || ''}</svg>`;
 const IKON_BIDANG = { pribadi: 'leaf', sosial: 'users', belajar: 'book', karier: 'target' };
