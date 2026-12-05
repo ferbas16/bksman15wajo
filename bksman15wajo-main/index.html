@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BK SMAN 15 Wajo — Teman Cerita, Sahabat Bertumbuh</title>
+  <meta name="description" content="Layanan Bimbingan dan Konseling SMAN 15 Wajo: materi edukasi, konseling online yang rahasia, tes minat bakat, dan info studi lanjut.">
+  <meta name="theme-color" content="#0A1E3F">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <nav class="nav-inner" aria-label="Navigasi utama">
+      <a href="#beranda" class="brand">
+        <span class="brand-logo" data-ik="cap"></span>
+        <span>BK SMAN 15 Wajo<small>Bimbingan &amp; Konseling</small></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#materi">Materi</a></li>
+        <li><a href="#profil">Profil BK</a></li>
+        <li><a href="#karier">Karier</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li class="nav-mobile-only"><a href="portal.html">Masuk Portal</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="portal.html" class="btn btn-white btn-sm btn-login">Masuk Portal <span data-ik="arrow"></span></a>
+        <button class="nav-toggle" id="navToggle" aria-label="Buka menu" data-ik="menu"></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-tag"><span data-ik="heart"></span> Layanan BK SMAN 15 Wajo</span>
+        <h1>Teman Cerita,<br><span>Sahabat Bertumbuh</span></h1>
+        <p class="lead" id="heroLead">Ruang aman untuk bercerita, belajar, dan merancang masa depanmu bersama guru BK. Konseling online yang rahasia, kapan saja dari HP-mu.</p>
+        <div class="hero-actions">
+          <a href="portal.html" class="btn btn-cta"><span data-ik="chat"></span> Ajukan Konseling</a>
+          <a href="#materi" class="btn btn-hero-ghost">Jelajahi Materi <span data-ik="arrow"></span></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card art-main">
+          <div class="art-head">
+            <span class="art-dot"></span>
+            <span>Ruang Konseling Aman · Terenkripsi</span>
+          </div>
+          <div class="art-row">
+            <img class="art-avatar art-photo" src="assets/img/guru.jpg" alt="">
+            <div class="art-bubble">Halo! Ibu siap mendengarkan. Mau cerita tentang apa hari ini?</div>
+          </div>
+          <div class="art-row me">
+            <div class="art-avatar" data-ik="user"></div>
+            <div class="art-bubble">Bu, saya bingung pilih jurusan kuliah…</div>
+          </div>
+          <div class="art-row">
+            <img class="art-avatar art-photo" src="assets/img/guru.jpg" alt="">
+            <div class="art-bubble">Yuk, coba tes minat bakat dulu, lalu kita bahas bersama.</div>
+          </div>
+        </div>
+        <div class="art-card art-float f1" data-ik="book"></div>
+        <div class="art-card art-float f2" data-ik="target"></div>
+        <div class="art-card art-float f3" data-ik="chat"></div>
+        <div class="art-card art-float f4" data-ik="leaf"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTIK -->
+  <div class="container">
+    <div class="stats">
+      <div class="stat card-surface t-blue">
+        <div class="stat-top"><span class="tile" data-ik="users"></span></div>
+        <b id="stSiswa">–</b><span>Siswa Terdaftar</span>
+      </div>
+      <div class="stat card-surface t-teal">
+        <div class="stat-top"><span class="tile" data-ik="book"></span></div>
+        <b id="stMateri">–</b><span>Materi Edukasi</span>
+      </div>
+      <div class="stat card-surface t-amber">
+        <div class="stat-top"><span class="tile" data-ik="handshake"></span></div>
+        <b id="stSesi">–</b><span>Sesi Konseling Selesai</span>
+      </div>
+      <div class="stat card-surface t-violet">
+        <div class="stat-top"><span class="tile" data-ik="award"></span></div>
+        <b>4</b><span>Bidang Layanan</span>
+      </div>
+      <div class="stat card-surface t-rose">
+        <div class="stat-top"><span class="tile" data-ik="lock"></span></div>
+        <b>100%</b><span>Rahasia Terjaga</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIDANG -->
+  <section class="section" id="bidang">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Pilar Bimbingan</span>
+        <h2 class="section-title">Bidang Layanan BK</h2>
+        <p class="section-sub">Empat bidang bimbingan untuk membantumu tumbuh secara utuh — dari dalam diri hingga masa depan.</p>
+      </div>
+      <div class="bidang-grid" id="bidangGrid"></div>
+    </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section class="section" id="layanan">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Akses Mudah &amp; Rahasia</span>
+        <h2 class="section-title">Layanan Unggulan</h2>
+        <p class="section-sub">Semua layanan bisa diakses lewat HP, aman, dan dijaga kerahasiaannya oleh guru BK.</p>
+      </div>
+      <div class="layanan-grid">
+        <article class="layanan card-surface">
+          <div class="thumb thumb-a">
+            <div class="thumb-badge" data-ik="chat"></div>
+          </div>
+          <div class="body">
+            <h3>Konseling Online</h3>
+            <p>Ceritakan masalahmu lewat portal. Pilih chat atau tatap muka, guru BK akan membalas dan menjadwalkan sesi.</p>
+            <a href="portal.html" class="btn btn-primary btn-sm">Ajukan Sekarang <span data-ik="arrow"></span></a>
+          </div>
+        </article>
+        <article class="layanan card-surface">
+          <div class="thumb thumb-b">
+            <div class="thumb-badge" data-ik="compass"></div>
+          </div>
+          <div class="body">
+            <h3>Tes Minat Bakat</h3>
+            <p>Kenali tipe kepribadian kariermu (RIASEC) dan dapatkan saran jurusan kuliah yang cocok.</p>
+            <a href="portal.html#tes" class="btn btn-ghost btn-sm">Mulai Tes <span data-ik="arrow"></span></a>
+          </div>
+        </article>
+        <article class="layanan card-surface">
+          <div class="thumb thumb-c">
+            <div class="thumb-badge" data-ik="shield"></div>
+          </div>
+          <div class="body">
+            <h3>Lapor &amp; Kotak Saran</h3>
+            <p>Laporkan perundungan atau kekerasan secara anonim. Identitasmu tidak akan diketahui.</p>
+            <button class="btn btn-ghost btn-sm" data-lapor>Kirim Laporan Anonim <span data-ik="arrow"></span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERI -->
+  <section class="section" id="materi">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Pustaka Siswa</span>
+        <h2 class="section-title">Materi Edukasi</h2>
+        <p class="section-sub">Artikel dan video pilihan guru BK untuk menemanimu belajar dan berkembang.</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="materiFilter"></div>
+        <div class="input-ic search-wrap">
+          <span data-ik="search"></span>
+          <input type="search" class="search" id="materiSearch" placeholder="Cari materi…" aria-label="Cari materi">
+        </div>
+      </div>
+      <div class="materi-grid" id="materiGrid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+  </section>
+
+  <!-- ALUR -->
+  <section class="section" id="alur">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Langkah Praktis</span>
+        <h2 class="section-title">Alur Konseling Online</h2>
+        <p class="section-sub">Empat langkah mudah untuk mendapatkan bantuan dari guru BK.</p>
+      </div>
+      <div class="alur">
+        <div class="alur-step">
+          <div class="box card-surface">
+            <span class="num">01</span>
+            <span class="tile lg t-blue" data-ik="lock"></span>
+            <h4>Masuk</h4>
+            <span>Login dengan NISN</span>
+          </div>
+        </div>
+        <div class="alur-step">
+          <div class="box card-surface">
+            <span class="num">02</span>
+            <span class="tile lg t-amber" data-ik="edit"></span>
+            <h4>Ajukan</h4>
+            <span>Tulis ceritamu dengan aman</span>
+          </div>
+        </div>
+        <div class="alur-step">
+          <div class="box card-surface">
+            <span class="num">03</span>
+            <span class="tile lg t-teal" data-ik="calendar"></span>
+            <h4>Ditinjau</h4>
+            <span>Guru BK membalas &amp; menjadwalkan</span>
+          </div>
+        </div>
+        <div class="alur-step">
+          <div class="box card-surface">
+            <span class="num">04</span>
+            <span class="tile lg t-violet" data-ik="handshake"></span>
+            <h4>Sesi</h4>
+            <span>Konseling &amp; tindak lanjut</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFIL -->
+  <section class="section" id="profil">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Pendampingan Sekolah</span>
+        <h2 class="section-title">Profil Guru BK</h2>
+        <p class="section-sub">Kenali guru BK yang siap mendampingimu.</p>
+      </div>
+      <div class="profil card-surface" id="profilBox"><div class="skeleton" style="grid-column:1/-1"></div></div>
+    </div>
+  </section>
+
+  <!-- KARIER -->
+  <section class="section" id="karier">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Masa Depan &amp; Kampus</span>
+        <h2 class="section-title">Info Karier &amp; Studi Lanjut</h2>
+        <p class="section-sub">SNBP, SNBT, sekolah kedinasan, beasiswa, dan profil kampus — selalu diperbarui guru BK.</p>
+      </div>
+      <div class="karier-grid" id="karierGrid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+  </section>
+
+  <!-- AGENDA -->
+  <section class="section" id="agenda">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Info Terbaru</span>
+        <h2 class="section-title">Pengumuman &amp; Agenda</h2>
+        <p class="section-sub">Jadwal bimbingan klasikal, sosialisasi kampus, dan kegiatan BK.</p>
+      </div>
+      <div class="agenda-list" id="agendaList"><div class="skeleton" style="min-height:80px"></div></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI (disembunyikan bila kosong) -->
+  <section class="section hidden" id="testimoni">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Suara Siswa &amp; Orang Tua</span>
+        <h2 class="section-title">Kata Mereka</h2>
+        <p class="section-sub">Pengalaman siswa dan orang tua bersama layanan BK.</p>
+      </div>
+      <div class="testi-grid" id="testiGrid"></div>
+    </div>
+  </section>
+
+  <!-- GALERI + CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="split single" id="splitBox">
+        <div class="galeri card-surface hidden" id="galeriBox">
+          <h2 class="section-title" style="font-size:24px;text-align:left;margin-bottom:16px">Kegiatan BK</h2>
+          <div class="galeri-grid" id="galeriGrid"></div>
+        </div>
+        <div class="cta">
+          <span class="eyebrow">Selalu Terbuka Untukmu</span>
+          <h2>Butuh Teman Bicara?</h2>
+          <p>Kamu tidak sendirian. Ajukan konseling sekarang — ceritamu aman bersama guru BK.</p>
+          <div class="cta-actions">
+            <a href="portal.html" class="btn btn-white"><span data-ik="chat"></span> Ajukan Konseling</a>
+            <button class="btn btn-cta" data-lapor><span data-ik="shield"></span> Lapor Anonim</button>
+          </div>
+          <span class="bell" aria-hidden="true" data-ik="bell"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="kontak">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">
+          <span class="brand-logo" data-ik="cap"></span>
+          <span>BK SMAN 15 Wajo<small>Bimbingan &amp; Konseling</small></span>
+        </div>
+        <p id="ftAlamat" class="small"></p>
+        <p id="ftJam" class="small ft-item"></p>
+      </div>
+      <div>
+        <h4>Tautan</h4>
+        <a href="#layanan">Layanan</a>
+        <a href="#materi">Materi Edukasi</a>
+        <a href="#profil">Profil Guru BK</a>
+        <a href="#karier">Info Karier</a>
+      </div>
+      <div>
+        <h4>Portal</h4>
+        <a href="portal.html">Masuk Siswa</a>
+        <a href="portal.html">Masuk Guru BK</a>
+        <a href="#" data-lapor>Lapor Anonim</a>
+        <a href="#" data-cek>Cek Status Laporan</a>
+      </div>
+      <div>
+        <h4>Kontak &amp; Darurat</h4>
+        <div id="ftKontak" class="small" style="margin-bottom:12px"></div>
+        <div class="darurat">
+          <div class="darurat-head"><span data-ik="alert"></span><b>Butuh bantuan segera?</b></div>
+          <span id="ftDarurat"></span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Layanan BK SMAN 15 Wajo</span>
+      <span id="ftGuru"></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/mock.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/landing.js"></script>
+</body>
+</html>
